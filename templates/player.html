@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Video Player{% endblock %}
+
+{% block content %}
+<div class="player-container">
+    <h2>🎬 Capture Santa Player</h2>
+    <div class="video-wrapper">
+        <video id="videoPlayer" controls class="video-player">
+            <source src="/api/video/{{ filename }}" type="video/webm">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <div class="player-info">
+        <p><strong>File:</strong> {{ filename }}</p>
+        <a href="/library" class="btn btn-secondary">← Back to Library</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+.video-wrapper {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 3px solid #ff0000;
+    margin: 20px 0;
+}
+
+.video-player {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.player-info {
+    text-align: center;
+    margin-top: 20px;
+    color: #fff;
+}
+</style>
+{% endblock %}
+

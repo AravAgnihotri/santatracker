@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Santa Tracker{% endblock %}
+
+{% block content %}
+<div class="tracker-container">
+    <div class="camera-section">
+        <div class="camera-wrapper">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas" style="display: none;"></canvas>
+            <div id="motion-overlay" class="motion-overlay" style="display: none;">
+                <div class="santa-alert">🎅 SANTA DETECTED! 🎅</div>
+                <div class="recording-indicator">
+                    <span class="recording-dot"></span>
+                    RECORDING
+                </div>
+            </div>
+            <div id="bbox" class="motion-bbox" style="display: none;"></div>
+        </div>
+        
+        <div class="controls">
+            <button id="startBtn" class="btn btn-primary">Start Camera</button>
+            <button id="stopBtn" class="btn btn-secondary" disabled>Stop Camera</button>
+            <div class="status" id="status">Camera off</div>
+        </div>
+    </div>
+    
+    <div class="info-section">
+        <h2>📋 Instructions</h2>
+        <ul class="instructions">
+            <li>Click "Start Camera" to begin motion detection</li>
+            <li>The camera will automatically detect motion</li>
+            <li>When motion is detected, recording starts automatically</li>
+            <li>Videos are saved to the Evidence Library</li>
+            <li>Check the Library tab to view all recordings</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tracker.js') }}"></script>
+{% endblock %}
+

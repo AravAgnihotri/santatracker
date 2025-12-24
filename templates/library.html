@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Evidence Library{% endblock %}
+
+{% block content %}
+<div class="library-container">
+    <h2>📚 Evidence Library</h2>
+    <button id="refreshBtn" class="btn btn-primary">🔄 Refresh</button>
+    
+    <div id="library-content" class="library-content">
+        <div class="loading">Loading evidence library...</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/library.js') }}"></script>
+{% endblock %}
+
